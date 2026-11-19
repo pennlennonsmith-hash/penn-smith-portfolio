@@ -997,6 +997,7 @@ document.querySelectorAll("[data-project]").forEach((button) => {
     if (project !== projects.stickbuilt) dialogContent.querySelector(".dialog-carousel").insertAdjacentHTML("afterend", `<p class="dialog-image-caption" aria-live="polite">${project.captions?.[projectSlideIndex] || slides[projectSlideIndex].alt}</p>`);
     initializeCarousel(slides, projectSlideIndex);
     initializeStudyPairs(dialogContent);
+    organizeProjectNavigation(projectId);
     dialog.showModal();
     dialog.querySelector(".dialog-close").focus({preventScroll:true});
     dialog.scrollTop = 0;
@@ -1033,7 +1034,7 @@ dialogContent.addEventListener("click", (event) => {
 });
 
 dialog.addEventListener("keydown", (event) => {
-  if (event.target.closest('video, input, textarea, select')) return;
+  if (event.target.closest('video, input, textarea, select, .case-nav')) return;
   const stack = event.target.closest('.process-stack');
   if (stack && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault();
@@ -1177,6 +1178,7 @@ document.querySelectorAll("#field-notes .ai-study").forEach((study) => {
   study.replaceChildren(button);
   button.addEventListener("click", () => {
     lastTrigger = button;
+    clearProjectNavigation();
     activeProject = null;
     dialogContent.className = "dialog-content is-horizontal-project ai-topic-content";
     dialogContent.replaceChildren();
@@ -1326,3 +1328,51 @@ document.addEventListener("keydown", (event) => {
 dialog.addEventListener("close", () => { dialogContent.querySelectorAll("video").forEach(video => video.pause()); });
 
 
+
+// Section shortcuts supplement the existing content; they never reorder it.
+let projectNavigationCleanup = null;
+function clearProjectNavigation() {
+  projectNavigationCleanup?.();
+  projectNavigationCleanup = null;
+  dialog.querySelector('.case-nav')?.remove();
+  dialog.querySelector('form').classList.remove('has-case-nav');
+}
+function organizeProjectNavigation(projectId) {
+  clearProjectNavigation();
+  const toolbar = dialog.querySelector('form');
+  const labels = {'From context to plan.':'Context + process','Form + site + elevations':'Design + drawings','Process + studies':'Process','Model photographs':'Models','Large model images':'Large models','Plans, sections + systems':'Technical drawings','Transformation + principles':'Concept','Dimensioned drawings':'Drawings','UARK Rome Center Chair Competition':'Competition','Section + numbered studies':'Section + studies','Timber + connections':'Construction','The people behind Timeless':'Team'};
+  const chapters = [{label:'Overview',target:dialogContent.querySelector('.dialog-heading')}];
+  for (const section of dialogContent.querySelectorAll(':scope > section')) {
+    const heading = section.querySelector('h3');
+    if (heading) chapters.push({label:labels[heading.textContent.trim()] || heading.textContent.trim(),target:section});
+  }
+  const nav = document.createElement('nav');
+  nav.className = 'case-nav';
+  nav.setAttribute('aria-label',projects[projectId].title+' sections');
+  const buttons = chapters.map(({label,target},index)=>{
+    target.id = 'project-topic-'+projectId+'-'+index;
+    target.tabIndex = -1;
+    const button=document.createElement('button');button.type='button';button.textContent=label;
+    button.setAttribute('aria-controls',target.id);
+    button.addEventListener('click',()=>{
+      const top=index===0?0:target.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-toolbar.getBoundingClientRect().height-16;
+      dialog.scrollTo({top:Math.max(0,top),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      target.focus({preventScroll:true});
+      buttons.forEach((b,i)=>i===index?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current'));
+    });
+    button.addEventListener('focus',()=>{
+      const left=button.offsetLeft-nav.offsetLeft;
+      if(left<nav.scrollLeft)nav.scrollLeft=left;
+      else if(left+button.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=left+button.offsetWidth-nav.clientWidth;
+    });
+    nav.append(button);return button;
+  });
+  toolbar.classList.add('has-case-nav');toolbar.append(nav);
+  let frame=0;
+  const update=()=>{frame=0;let current=0;const threshold=dialog.getBoundingClientRect().top+toolbar.getBoundingClientRect().height+32;chapters.forEach(({target},i)=>{if(target.getBoundingClientRect().top<=threshold)current=i;});buttons.forEach((b,i)=>i===current?b.setAttribute('aria-current','location'):b.removeAttribute('aria-current'));};
+  const onScroll=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  dialog.addEventListener('scroll',onScroll,{passive:true});
+  projectNavigationCleanup=()=>{dialog.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame);};
+  buttons[0].setAttribute('aria-current','location');
+}
+dialog.addEventListener('close',clearProjectNavigation);

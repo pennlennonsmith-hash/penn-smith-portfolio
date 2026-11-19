@@ -1071,3 +1071,10 @@ main { overflow-wrap: anywhere; }
 /* Keep the introductory heading's words intact. */
 .hero h1 { overflow-wrap: normal; word-break: normal; }
 @media (min-width: 1001px) { .hero h1 { font-size: clamp(48px, 6.4vw, 98px); } }
+
+.project-dialog form.has-case-nav { flex-wrap:wrap; gap:4px; }
+.case-nav { display:flex; flex:0 0 100%; min-width:0; overflow-x:auto; gap:22px; padding:0 4px 4px; scrollbar-width:thin; }
+.case-nav button { flex:0 0 auto; white-space:nowrap; min-height:44px; padding:8px 0; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--muted); font:inherit; font-size:.9375rem; cursor:pointer; }
+.case-nav button:hover,.case-nav button[aria-current="location"] { color:var(--green); border-bottom-color:var(--green); }
+.case-nav button:focus-visible { outline:2px solid var(--rust); outline-offset:2px; }
+@media(max-width:620px) { .case-nav { gap:18px; } }
