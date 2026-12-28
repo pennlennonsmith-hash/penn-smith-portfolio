@@ -1231,20 +1231,20 @@ main { overflow-wrap: anywhere; }
 #objects-craft .new-craft-card[data-project="action-figures"]:focus-visible .project-image img {
   width:100%; height:100%; object-fit:contain; object-position:center; transform:none;
 }
-.dialog-content.is-action-figures-project .dialog-carousel { height:min(70vh,650px); overflow:visible; }
-.dialog-content.is-action-figures-project .dialog-slide { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:8px; align-items:center; height:100%; overflow:visible; padding:0; }
-.dialog-content.is-action-figures-project .dialog-slide-image { width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain; object-position:center; transform:none; background:transparent; }
-.dialog-content.is-action-figures-project .dialog-slide-count { position:static; justify-self:center; padding:4px 8px; }
+.dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-carousel { height:min(70vh,650px); overflow:visible; }
+.dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-slide { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:8px; align-items:center; height:100%; overflow:visible; padding:0; }
+.dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-slide-image { width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain; object-position:center; transform:none; background:transparent; }
+.dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-slide-count { position:static; justify-self:center; padding:4px 8px; }
 .craft-process-prototype [data-action-stage="0"] .action-process-grid:not(.action-process-extra) img,
 .craft-process-prototype [data-action-stage="2"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/5; }
 .craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) .action-process-photo:nth-child(2) img { aspect-ratio:1/1; }
 @media(max-width:620px) {
- .dialog-content.is-action-figures-project .dialog-carousel { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:10px 18px; height:auto; justify-items:center; }
- .dialog-content.is-action-figures-project .dialog-slide { grid-column:1/-1; grid-row:1; height:auto; grid-template-rows:auto auto; }
- .dialog-content.is-action-figures-project .dialog-slide-image { height:auto; max-height:none; width:100%; }
- .dialog-content.is-action-figures-project .dialog-arrow { position:static; grid-row:2; }
- .dialog-content.is-action-figures-project .dialog-arrow[data-slide-step="-1"] { justify-self:end; grid-column:1; }
- .dialog-content.is-action-figures-project .dialog-arrow[data-slide-step="1"] { justify-self:start; grid-column:2; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-carousel { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:10px 18px; height:auto; justify-items:center; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-slide { grid-column:1/-1; grid-row:1; height:auto; grid-template-rows:auto auto; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-slide-image { height:auto; max-height:none; width:100%; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-arrow { position:static; grid-row:2; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-arrow[data-slide-step="-1"] { justify-self:end; grid-column:1; }
+ .dialog-content:is(.is-action-figures-project,.is-picture-frame-project) .dialog-arrow[data-slide-step="1"] { justify-self:start; grid-column:2; }
 }
 
 /* Reframing the Edge: one hero, context, drawings, and a dedicated final gallery. */
@@ -1284,3 +1284,6 @@ main { overflow-wrap: anywhere; }
 .architecture-grid .project-card[data-project="gateway"] .project-image img,
 .build-grid .project-card[data-project="stickbuilt"] .project-image img,
 .build-grid .project-card[data-project="sanctuary"] .project-image img { width:100%;height:100%;object-fit:contain; }
+
+/* The church concept board concludes the sketch group before the masterplan. */
+.is-reframing-project .reframing-design .reframing-process-images > figure:has(img[src*="reframing-edge-concept-diagram-trim.png"]) { grid-column: 1 / -1; }

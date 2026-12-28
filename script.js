@@ -279,6 +279,7 @@ const projects = {
       "https://pennsmithdesigns.com/assets/reframing-edge-entry-render.jpg",
       "https://pennsmithdesigns.com/assets/reframing-edge-interior-render.jpg",
       "https://pennsmithdesigns.com/assets/reframing-edge-reference-sketches.jpg",
+      "https://pennsmithdesigns.com/assets/reframing-edge-concept-diagram-trim.png",
       "https://pennsmithdesigns.com/assets/reframing-edge-perspectives.jpg",
       "https://pennsmithdesigns.com/assets/reframing-edge-elevations.jpg",
       "https://pennsmithdesigns.com/assets/reframing-edge-long-view.jpg",
@@ -299,6 +300,7 @@ const projects = {
       "Perspective rendering of the community center approach",
       "Interior perspective of a quiet gathering space with a cross-shaped opening",
       "Architectural reference images and form sketches",
+      "Concept sketch of the church axis and cross-shaped light opening",
       "Three perspective studies of the proposal",
       "Architectural elevations of the project's folded roof and civic spaces",
       "Long perspective view across the project grounds",
@@ -448,12 +450,10 @@ Object.assign(projects, {
     "image": "craft-assets/frame-full.webp",
     "alt": "Full view of the handmade beech frame with a matted dragonfly print",
     "gallery": [
-      "craft-assets/frame-spline.webp",
       "craft-assets/frame-spline-alt.webp",
       "craft-assets/frame-miter.webp"
     ],
     "galleryAlts": [
-      "Detail of the walnut spline across a mitered corner",
       "Opposite angle showing the spline and the depth of the frame",
       "Close-up of the front miter and white mat"
     ],
@@ -509,12 +509,10 @@ Object.assign(projects, {
     "alt": "Overhead view of both walnut cutting boards with opposing pale beech curves",
     "gallery": [
       "craft-assets/boards-angle.webp",
-      "craft-assets/boards-reverse.webp",
       "craft-assets/boards-profile.webp"
     ],
     "galleryAlts": [
       "The two finished cutting boards propped at different angles",
-      "Alternate angle showing the opposing curved inlays",
       "Angled view showing the board thickness and routed juice groove"
     ],
     "buildSteps": [
@@ -719,20 +717,7 @@ const actionProcessSections = [
       }
     ],
     "more": [],
-    "videos": [
-      {
-        "image": "craft-assets/action-process/20261117_041735000_iOS.mp4",
-        "poster": "craft-assets/action-process/20261117_041735000_iOS-poster.jpg",
-        "caption": "Developing the figures from reference photographs",
-        "duration": "0:58"
-      },
-      {
-        "image": "craft-assets/action-process/20261118_171624000_iOS.mp4",
-        "poster": "craft-assets/action-process/20261118_171624000_iOS-poster.jpg",
-        "caption": "Checking the freshly printed Viking figure",
-        "duration": "0:05"
-      }
-    ]
+    "videos": []
   },
   {
     "label": "Material studies",
@@ -796,21 +781,10 @@ const actionProcessSections = [
       {
         "image": "craft-assets/action-process/img_8606.jpeg",
         "caption": "Blister seated in the laser-cut cardboard"
-      },
-      {
-        "image": "craft-assets/action-process/img_8730.jpeg",
-        "caption": "Several unprinted packages assembled together"
       }
     ],
     "more": [],
-    "videos": [
-      {
-        "image": "craft-assets/action-process/20261208_170146000_iOS.mp4",
-        "poster": "craft-assets/action-process/20261208_170146000_iOS-poster.jpg",
-        "caption": "Checking the assembled blister package and cardboard layers",
-        "duration": "0:22"
-      }
-    ]
+    "videos": []
   },
   {
     "label": "Graphics + production",
@@ -1059,7 +1033,7 @@ projects["action-figures"].actionProcessSections=[
   craftStage("Fit and assembly","From the printed figure to the complete package","I learned to design the formed plastic around the actual figures and accessories, and to use the two laser-cut cards to hold the clear blister in place.",[
     a("img_8602.jpeg","The shaped plastic fits around the figure and accessories."),
     a("img_8606.jpeg","The blister sits inside the laser-cut cardboard.")
-  ],[a("img_8730.jpeg"),a("img_8111.jpeg"),a("img_8140.jpeg")],[a("20261208_170146000_iOS.mp4"),a("20261117_041735000_iOS.mp4"),a("20261118_171624000_iOS.mp4")],"comparison"),
+  ],[a("img_8111.jpeg"),a("img_8140.jpeg")],[],"comparison"),
   craftStage("Graphics and references","One system, individual characters","The action knife, architect figures and character cards inspired a common packaging system. I used Illustrator and AI-assisted graphics, then plotted, cut and glued each design onto the cardboard.",[
     a("img_8733.jpeg","Front and back graphics arranged for production."),
     a("img_8740.jpeg","The printed card fitted to the assembled package.")
@@ -1099,7 +1073,7 @@ function renderActionProcess(project) {
   const codes=project.actionProcessSections.map((stage,index)=>{
     const id='action-stage-'+index;
     const details=stage.more.length ? `<details class="action-process-more"><summary>View ${stage.more.length} more ${stage.more.length===1?'photo':'photos'}</summary><div class="action-process-grid action-process-extra">${stage.more.map(figure).join('')}</div></details>` : '';
-    const videos=stage.videos.length ? `<details class="action-process-more action-process-videos"><summary>Watch ${stage.videos.length} process ${stage.videos.length===1?'video':'videos'}</summary><div class="action-process-video-grid">${stage.videos.map(v=>`<figure><video controls playsinline preload="none" ${v.poster?`poster="${v.poster}"`:''} aria-label="${v.caption}"><source src="${v.image}" type="video/mp4"></video><figcaption>${v.caption}${v.duration?' · '+v.duration:''}</figcaption></figure>`).join('')}</div></details>` : '';
+    const videos=stage.videos.length ? `<details class="action-process-more action-process-videos"><summary>Watch ${stage.videos.length} process ${stage.videos.length===1?'video':'videos'}</summary><div class="action-process-video-grid">${stage.videos.map(v=>`<figure><video controls playsinline muted preload="none" ${v.poster?`poster="${v.poster}"`:''} aria-label="${v.caption}"><source src="${v.image}?v=silent" type="video/mp4"></video><figcaption>${v.caption}${v.duration?' · '+v.duration:''}</figcaption></figure>`).join('')}</div></details>` : '';
     return `<article class="action-process-stage" id="${id}" data-action-stage="${index}" data-craft-layout="${stage.layout || 'default'}"><div class="action-stage-copy"><p class="eyebrow">${stage.label}</p><h4>${stage.title}</h4><p>${stage.description}</p></div><div class="action-stage-media"><div class="action-process-grid">${stage.lead.map(figure).join('')}</div>${details}${videos}</div></article>`;
   }).join('');
   return `<section class="reframing-process action-process craft-process-${project.processLayout || 'default'}"><div class="reframing-process-heading"><p class="eyebrow">How it was made</p><h3>Process</h3></div><p class="action-process-intro">${project.processIntro || "From a quick cardboard experiment to a finished collectible: developing the mold, testing how the materials fit together, and designing the printed cards."}</p><div class="action-process-stages">${codes}</div></section>`;
@@ -1126,7 +1100,7 @@ function getEnlargedSlides(project) {
     // renders reuse the labeled axon view. Retain only the full section plate and
     // the high-resolution labeled axon, plus unique final perspective renders.
     const order=['final-render.jpg','context-02.jpg','context-03.jpg','urban-edge.jpg',
-      'analysis-04.jpg','cartography-parti.jpg','precedents-studies.jpg','reference-sketches.jpg',
+      'analysis-04.jpg','cartography-parti.jpg','precedents-studies.jpg','reference-sketches.jpg','concept-diagram-trim.png',
       'master-site-plan.jpg','labeled-axon.png','elevations.jpg','building-sections.jpg',
       'community-render.jpg','entry-render.jpg','interior-render.jpg','perspectives.jpg'];
     return order.flatMap(name=>slides.filter(slide=>slide.source===prefix+name));
@@ -1236,7 +1210,7 @@ function renderProcess(project) {
       const index = allSlides.findIndex(slide => slide.image === path);
       const slide = allSlides[index];
       return `<figure class="reframing-process-image"><img src="${inlineProjectImage(path)}" alt="${slide.alt}" data-project-slide-index="${index}" tabindex="0" role="button" aria-label="Enlarge image: ${slide.alt}" loading="lazy" decoding="async"><figcaption>${visibleStudyCaption(slide)}</figcaption></figure>`;
-    }).join("")}</div>`}${project === projects.gateway ? description : ''}${item.videos?.length ? `<details class="process-motion-studies"><summary>View the two motion studies</summary><div class="project-process-grid process-video-grid">${item.videos.map(video => `<figure class="reframing-process-image"><video class="process-video" controls playsinline preload="none" aria-label="${video.caption}"><source src="${video.source}" type="video/mp4">Your browser does not support this video. <a href="${video.source}">Open video</a></video><figcaption>${video.caption}</figcaption></figure>`).join("")}</div></details>` : ""}</section>`;
+    }).join("")}</div>`}${project === projects.gateway ? description : ''}${item.videos?.length ? `<details class="process-motion-studies"><summary>View the two motion studies</summary><div class="project-process-grid process-video-grid">${item.videos.map(video => `<figure class="reframing-process-image"><video class="process-video" controls playsinline muted preload="none" aria-label="${video.caption}"><source src="${video.source}" type="video/mp4">Your browser does not support this video. <a href="${video.source}">Open video</a></video><figcaption>${video.caption}</figcaption></figure>`).join("")}</div></details>` : ""}</section>`;
     };
     return group.comparison ? `<div class="process-comparison ${project === projects.sanctuary ? "sanctuary-sketch-comparison" : ""}">${renderGroup(group)}${renderGroup(group.comparison)}</div>` : renderGroup(group);
   });
@@ -1259,7 +1233,7 @@ function renderSupportingImages(project, paths, label, title, extraClass = "") {
 
 const reframingImageDimensions = {
   "final-render-borderless.png":[2112,706],"context-02.jpg":[2112,1188],"context-03.jpg":[2112,1188],"urban-edge.jpg":[2112,1188],
-  "analysis-04.jpg":[2112,1188],"cartography-parti.jpg":[2112,1188],"precedents-studies.jpg":[2112,1188],"reference-sketches.jpg":[2112,1188],
+  "analysis-04.jpg":[2112,1188],"cartography-parti.jpg":[2112,1188],"precedents-studies.jpg":[2112,1188],"reference-sketches.jpg":[2112,1188],"concept-diagram-trim.png":[1799,1062],
   "master-site-plan.jpg":[2112,1188],"labeled-axon.png":[6572,4155],"elevations.jpg":[2112,1188],"building-sections.jpg":[4161,2630],
   "aerial-render.jpg":[2112,1188],"campus-render.jpg":[2112,1188],"long-view-borderless.png":[1676,434],"community-render-borderless.png":[2112,1056],
   "entry-render-borderless.png":[2112,706],"interior-render-borderless.png":[2112,1056],"perspective-1-borderless.png":[626,940],"perspective-2-borderless.png":[625,940],"perspective-3-borderless.png":[626,940]
@@ -1492,6 +1466,7 @@ document.querySelectorAll("[data-project]").forEach((button) => {
     dialogContent.classList.toggle("is-board-project", projectId === "board");
     dialogContent.classList.toggle("is-shelf-project", projectId === "shelf");
     dialogContent.classList.toggle("is-action-figures-project", projectId === "action-figures");
+    dialogContent.classList.toggle("is-picture-frame-project", projectId === "picture-frame");
     dialogContent.classList.toggle("is-gateway-project", projectId === "gateway");
     dialogContent.classList.toggle("is-horizontal-project", horizontalProjects.includes(projectId));
     dialogContent.classList.toggle("is-sanctuary-project", projectId === "sanctuary");
@@ -1521,7 +1496,8 @@ document.querySelectorAll("[data-project]").forEach((button) => {
     "description": "Architectural references and hand sketches document the early exploration of form and structure, leading toward the folded roofs and gathering spaces of the proposal.",
     "images": [
       "https://pennsmithdesigns.com/assets/reframing-edge-precedents-studies.jpg",
-      "https://pennsmithdesigns.com/assets/reframing-edge-reference-sketches.jpg"
+      "https://pennsmithdesigns.com/assets/reframing-edge-reference-sketches.jpg",
+      "https://pennsmithdesigns.com/assets/reframing-edge-concept-diagram-trim.png"
     ]
   }
 ];
