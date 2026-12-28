@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://pennsmithdesigns.com/">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Selected architecture, design-build, and object work by Penn Smith, architecture student at the University of Arkansas.">
   <title>Penn Smith — Architecture & Making</title>
 
 
 
-  <link rel="stylesheet" href="styles.css?v=20261118-organization">
+  <link rel="stylesheet" href="styles.css?v=portfolio-v38">
   <script>
-    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    if (!location.hash && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       history.scrollRestoration = 'manual';
       window.addEventListener('pageshow', () => {
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -19,11 +20,12 @@
       }, { once: true });
     }
   </script>
+  <link rel="stylesheet" href="house.css?v=landscape">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="Penn Smith Designs, home"><img src="assets/psd-file-badge.svg?v=05f80592b8" width="48" height="46" alt="" aria-hidden="true"><span class="wordmark-copy"><span>Penn Smith Designs</span><span class="wordmark-tagline">Architecture · Making · Place</span></span></a>
+    <a class="wordmark" href="#top" aria-label="Penn Smith Designs, home"><img src="brand/psd-file-badge.svg?v=05f80592b8" width="48" height="46" alt="" aria-hidden="true"><span class="wordmark-copy"><span>Penn Smith Designs</span><span class="wordmark-tagline">Architecture · Making · Place</span></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
             <div class="nav-projects">
@@ -32,6 +34,7 @@
           <a href="#architecture">Architecture projects</a>
           <a href="#design-build">Design-build</a>
           <a href="#objects-craft">Objects + craft</a>
+          <a href="research/">Research</a>
         </div>
       </div>
       <a href="#about">About + Resume</a>
@@ -50,10 +53,10 @@
         </div>
       </div>
       <figure class="hero-image">
-        <img src="assets/timeless-052.jpg" sizes="(max-width: 620px) calc(100vw - 40px), 55vw" width="1280" height="853" fetchpriority="high" loading="eager" decoding="async" alt="Penn Smith presenting the Timeless timber installation to visitors" data-project="stickbuilt">
+        <img src="https://pennsmithdesigns.com/assets/timeless-052.jpg" width="1280" height="853" fetchpriority="high" loading="eager" decoding="async" alt="Penn Smith presenting the Timeless timber installation to visitors" data-project="stickbuilt" tabindex="0" role="button" aria-label="View Timeless">
         <button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous project image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
         <button class="hero-arrow hero-arrow-next" type="button" aria-label="Next project image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
-        <figcaption><span id="hero-caption" aria-live="polite">Timeless</span><span id="hero-count" aria-live="polite">01 / 07</span></figcaption>
+        <figcaption><span id="hero-caption" aria-live="polite">Timeless</span><span id="hero-count" aria-live="polite">01 / 08</span></figcaption>
       </figure>
     </section>
 
@@ -62,22 +65,28 @@
         <div><nav class="eyebrow work-category-links" aria-label="Jump to a work category"><a href="#architecture">Architecture</a><span aria-hidden="true">+</span><a href="#design-build">Design-build</a><span aria-hidden="true">+</span><a href="#objects-craft">Objects + craft</a></nav><h2 id="work-title">Selected work<span class="heading-period">.</span></h2><p class="section-note">From civic learning spaces to practical fabrication, each project begins with close attention to its context.</p></div>
       </div>
       <section class="work-category" id="architecture" aria-labelledby="architecture-title">
-        <div class="category-heading"><h3 id="architecture-title">Architecture projects</h3><span class="category-count">03 projects</span></div>
+        <div class="category-heading"><h3 id="architecture-title">Architecture projects</h3><span class="category-count">04 projects</span></div>
         <div class="project-grid category-grid architecture-grid">
+          <a class="project-card project-card-wide new-project-card" href="second-nature/">
+            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="house-assets/spring.webp" srcset="house-assets/spring-640.webp 640w, house-assets/spring.webp 1000w" sizes="(max-width: 620px) calc(100vw - 40px), 85vw" alt="Spring street view of the house, with new growth on the porch trellis"></span>
+            <span class="project-meta"><span>Affordable housing / Urban Design Build Studio</span><span>Dierks, Arkansas · 2026</span></span>
+            <span class="project-title">A Home Between Two Walls</span>
+            <span class="project-deck">Two printed wood-paste walls shelter a home that opens toward the street and the woods.</span>
+          </a>
           <button class="project-card project-card-wide" type="button" data-project="reframing" aria-label="Open Reframing the Edge project details">
-            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="assets/card-0-1280.webp" srcset="assets/card-0-640.webp 640w, assets/card-0-1280.webp 1280w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" alt="Perspective rendering of Reframing the Edge community center within an open landscape"></span>
+            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/card-0-1280.webp" srcset="https://pennsmithdesigns.com/assets/card-0-640.webp 640w, https://pennsmithdesigns.com/assets/card-0-1280.webp 1280w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" alt="Perspective rendering of Reframing the Edge community center within an open landscape"></span>
             <span class="project-meta"><span>Parish complex / Masterplan</span><span>Rome, Italy · 2026</span></span>
             <span class="project-title">Reframing the Edge </span>
             <span class="project-deck">A masterplan for a parish complex that makes the city’s edge a place to gather.</span>
           </button>
           <button class="project-card project-card-wide" type="button" data-project="gateway" aria-label="Open Gateway Garden project details">
-            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="assets/gateway-garden-borderless.png" alt="Wide architectural rendering of Gateway Garden's food learning center beside a meadow"></span>
+            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/gateway-garden-borderless.png" alt="Wide architectural rendering of Gateway Garden's food learning center beside a meadow" width="1614" height="740"></span>
             <span class="project-meta"><span>Integrative Design Studio</span><span>Springdale, Arkansas · 2025</span></span>
             <span class="project-title">Gateway Garden </span>
             <span class="project-deck">A food learning center shaped by the park, its neighbors, and the rhythms of the city.</span>
           </button>
           <button class="project-card project-card-wide" type="button" data-project="peakscape" aria-label="Open Peakscape project details">
-            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="assets/peakscape-borderless.png" alt="Perspective rendering of Peakscape, stepped housing in a Los Angeles neighborhood"></span>
+            <span class="project-image project-image-landscape"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/peakscape-borderless.png" alt="Perspective rendering of Peakscape, stepped housing in a Los Angeles neighborhood" width="1613" height="740"></span>
             <span class="project-meta"><span>Housing</span><span>Los Angeles · 2024</span></span>
             <span class="project-title">Peakscape </span>
             <span class="project-deck">A neighborhood scale housing proposal with shared space and a stepped profile.</span>
@@ -88,13 +97,13 @@
         <div class="category-heading"><h3 id="build-title">Design-build</h3><span class="category-count">02 projects</span></div>
         <div class="project-grid category-grid build-grid">
           <button class="project-card project-card-wide" type="button" data-project="stickbuilt" aria-label="Open Timeless design-build project details">
-            <span class="project-image"><img loading="lazy" decoding="async" src="assets/timeless-002.jpg" alt="Timeless timber installation curving through the forest beside the water"></span>
+            <span class="project-image"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/timeless-002.jpg" alt="Timeless timber installation curving through the forest beside the water" width="8256" height="5504"></span>
             <span class="project-meta"><span>Design-build / Stickbuilt</span><span>Birmingham, Alabama · 2025</span></span>
             <span class="project-title">Timeless </span>
             <span class="project-deck">A full scale glulam installation exploring the life cycle of a tree.</span>
           </button>
           <button class="project-card project-card-wide" type="button" data-project="sanctuary" aria-label="Open A Throne for Conversation project details">
-            <span class="project-image"><img loading="lazy" decoding="async" src="assets/card-4-1280.webp" srcset="assets/card-4-640.webp 640w, assets/card-4-1280.webp 1280w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" alt="A Throne for Conversation chair, its white wings and mosaic interior shown in the neighborhood setting"></span>
+            <span class="project-image"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/card-4-1280.webp" srcset="https://pennsmithdesigns.com/assets/card-4-640.webp 640w, https://pennsmithdesigns.com/assets/card-4-1280.webp 1280w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" alt="A Throne for Conversation chair, its white wings and mosaic interior shown in the neighborhood setting" width="1280" height="639"></span>
             <span class="project-meta"><span>Public seating</span><span>Rome, Italy · 2026</span></span>
             <span class="project-title">A Throne for Conversation </span>
             <span class="project-deck">A two seat neighborhood chair shaped as a sheltering threshold between public life and private refuge.</span>
@@ -102,22 +111,40 @@
         </div>
       </section>
       <section class="work-category" id="objects-craft" aria-labelledby="objects-title">
-        <div class="category-heading"><h3 id="objects-title">Objects + craft</h3><span class="category-count">03 projects</span></div>
+        <div class="category-heading"><h3 id="objects-title">Objects + craft</h3><span class="category-count">06 projects</span></div>
         <div class="project-grid category-grid craft-grid">
+          <button class="project-card new-craft-card" type="button" data-project="picture-frame" aria-label="Open Picture Frame project details">
+            <span class="project-image"><img src="craft-assets/frame-full-card.webp" width="1080" height="1440" loading="lazy" decoding="async" alt="Full view of the handmade beech frame with a matted dragonfly print"></span>
+            <span class="project-meta"><span>Woodwork + joinery</span><span>2026</span></span>
+            <span class="project-title">Picture Frame</span>
+            <span class="project-deck">A beech frame with walnut splines that reinforce the mitered corners.</span>
+          </button>
+          <button class="project-card new-craft-card" type="button" data-project="action-figures" aria-label="Open Action Figures project details">
+            <span class="project-image"><img src="craft-assets/action-web/milo-home.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Milo’s printed figure in a blue illustrated blister package"></span>
+            <span class="project-meta"><span>3D printing + packaging</span><span>2026</span></span>
+            <span class="project-title">Action Figures</span>
+            <span class="project-deck">Personalized 3D-printed figures with custom illustrated packaging.</span>
+          </button>
+          <button class="project-card new-craft-card" type="button" data-project="paired-cutting-boards" aria-label="Open Paired Cutting Boards project details">
+            <span class="project-image"><img src="craft-assets/boards-top-card.webp" width="1440" height="1080" loading="lazy" decoding="async" alt="Overhead view of both walnut cutting boards with opposing pale beech curves"></span>
+            <span class="project-meta"><span>Woodwork + inlay</span><span>2026</span></span>
+            <span class="project-title">Paired Cutting Boards</span>
+            <span class="project-deck">Two walnut end-grain boards made as gifts, with thin beech lines that curve in opposite directions.</span>
+          </button>
           <button class="project-card" type="button" data-project="board" aria-label="Open Chessboard Cutting Board project details">
-            <span class="project-image"><img loading="lazy" decoding="async" src="assets/card-5-640.webp" srcset="assets/card-5-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="941" height="1672" decoding="async" alt="Handmade end-grain cutting board with a metal chessboard insert and chess pieces"></span>
-            <span class="project-meta"><span>Wood + metal + epoxy</span><span>Object / Craft</span></span>
+            <span class="project-image"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/card-5-640.webp" srcset="https://pennsmithdesigns.com/assets/card-5-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="941" height="1672" decoding="async" alt="Handmade end-grain cutting board with a metal chessboard insert and chess pieces"></span>
+            <span class="project-meta"><span>Wood + metal + epoxy</span><span>2026</span></span>
             <span class="project-title">Chessboard Cutting Board </span>
             <span class="project-deck">A two sided board pairing an end grain cutting surface with a metal chessboard epoxied into the reverse.</span>
           </button>
           <button class="project-card" type="button" data-project="shelf" aria-label="Open Tiered Shelf project details">
-            <span class="project-image"><img loading="lazy" decoding="async" src="assets/card-6-640.webp" srcset="assets/card-6-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="1254" height="1254" decoding="async" alt="Complete tiered shelf against a concrete wall"></span>
-            <span class="project-meta"><span>Woodwork + furniture</span><span>Object / Craft</span></span>
+            <span class="project-image"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/card-6-640.webp" srcset="https://pennsmithdesigns.com/assets/card-6-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="1254" height="1254" decoding="async" alt="Complete tiered shelf against a concrete wall"></span>
+            <span class="project-meta"><span>Woodwork + furniture</span><span>2026</span></span>
             <span class="project-title">Tiered Shelf </span>
             <span class="project-deck">An open, freestanding shelf with alternating lengths and a light, sculptural profile.</span>
           </button>
           <button class="project-card" type="button" data-project="lamp" aria-label="Open Composition Lamp project details">
-            <span class="project-image project-image-lamp"><img loading="lazy" decoding="async" src="assets/card-7-640.webp" srcset="assets/card-7-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="1194" height="1317" decoding="async" alt="Angled view of Composition Lamp with the light off"></span>
+            <span class="project-image project-image-lamp"><img loading="lazy" decoding="async" src="https://pennsmithdesigns.com/assets/card-7-640.webp" srcset="https://pennsmithdesigns.com/assets/card-7-640.webp 640w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1000px) 50vw, 45vw" width="1194" height="1317" decoding="async" alt="Angled view of Composition Lamp with the light off"></span>
             <span class="project-meta"><span>Light + fabrication</span><span>2025</span></span>
             <span class="project-title">Composition Lamp </span>
             <span class="project-deck">A study in frame, light, and material at the scale of the bedside.</span>
@@ -126,9 +153,21 @@
       </section>
     </section>
 
+    <section class="research-home" id="research" aria-labelledby="research-home-title">
+      <div class="case-wrap research-home-inner">
+        <div>
+          <p class="case-kicker">Research · Urban Design Build Studio</p>
+          <h2 id="research-home-title">Second Nature<span class="heading-period">.</span></h2>
+          <p>From continuous clay printing to wood-paste color trials and three housing proposals for Dierks, Arkansas. The research section brings the shared experiments, prototype, and documentation together.</p>
+          <a class="case-link" href="research/">Explore Second Nature research</a>
+        </div>
+        <figure><img data-standalone-lightbox src="house-assets/research-bead-face.webp" width="707" height="525" loading="lazy" alt="Straight-on view of red and black wood-paste layers on the face of the printed test wall"><figcaption>Printed wood-paste color study, elevation.</figcaption></figure>
+      </div>
+    </section>
+
     <section class="about-section about-resume-section" id="about" aria-labelledby="about-title">
       <div class="about-inner section-wrap">
-        <div class="about-heading"><p class="eyebrow">About + Resume</p><h2 id="about-title">Curious by nature.<br><em>Grounded in making.</em></h2><div class="about-photo"><img src="assets/penn-smith-portrait.jpg" alt="Portrait of Penn Smith" loading="lazy"></div></div>
+        <div class="about-heading"><p class="eyebrow">About + Resume</p><h2 id="about-title">Curious by nature.<br><em>Grounded in making.</em></h2><div class="about-photo"><img src="https://pennsmithdesigns.com/assets/penn-smith-portrait.jpg" alt="Portrait of Penn Smith" loading="lazy"></div></div>
         <div class="about-copy">
           <p class="about-lede">I’m a Bachelor of Architecture student at the University of Arkansas School of Architecture and Design, graduating in May 2027.</p>
           <p>I believe architecture carries a responsibility to improve the built environment for future generations. My work explores how careful observation, clear ideas, and practical testing can lead to spaces that feel generous and connected to their surroundings.</p>
@@ -140,7 +179,7 @@
       <div class="section-wrap">
         <div class="resume-heading">
           <div><p class="eyebrow">Resume</p><h2 id="resume-title">Experience<br><em>and education.</em></h2></div>
-          <div class="resume-actions"><p class="section-note">Architecture, fabrication, and community focused design.</p><a class="resume-download" href="assets/penn-smith-resume-2026.pdf?v=contact-volunteer-spacing" download="Penn-Smith-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a></div>
+          <div class="resume-actions"><p class="section-note">Architecture, fabrication, and community focused design.</p><a class="resume-download" href="https://pennsmithdesigns.com/assets/penn-smith-resume-2026.pdf?v=contact-volunteer-spacing" download="Penn-Smith-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a></div>
         </div>
         <div class="resume-grid">
           <div class="resume-main-column">
@@ -215,11 +254,11 @@
                 <p>For Reframing the Edge, Grayson Sheffler and I explored AI-assisted postproduction to communicate the atmosphere and intent of our architecture.</p>
                 <p>We modeled in Rhino and rendered and textured in Enscape. Perspective images were refined in Lightroom before controlled ChatGPT adjustments to lighting, texture, and material qualities. For the axon, Google Earth and Photoshop established the site context before the AI refinement.</p>
                 <p>We limited AI to these controlled adjustments, avoiding new objects or unintended elements while maintaining authorship and allowing more time for design development.</p>
-                <div class="ai-study-gallery"><figure><img src="assets/edge-ai-process-axon.jpg" data-gallery="edge-axon" alt="Axon workflow: Rhino and Enscape, Google Earth and Photoshop, then ChatGPT" loading="lazy" decoding="async"></figure>
-                <figure><img src="assets/edge-ai-process-render.jpg" alt="Perspective workflow: Rhino and Enscape, Lightroom, then ChatGPT" loading="lazy" decoding="async"></figure></div>
+                <div class="ai-study-gallery"><figure><img src="https://pennsmithdesigns.com/assets/edge-ai-process-axon.jpg" data-gallery="edge-axon" alt="Axon workflow: Rhino and Enscape, Google Earth and Photoshop, then ChatGPT" loading="lazy" decoding="async"></figure>
+                <figure><img src="https://pennsmithdesigns.com/assets/edge-ai-process-render.jpg" alt="Perspective workflow: Rhino and Enscape, Lightroom, then ChatGPT" loading="lazy" decoding="async"></figure></div>
               </article>
-              <article class="field-note-item ai-study"><h4>Cutting board postproduction</h4><p>Original photographs of the handmade cutting board alongside their AI post-processed versions.</p><div class="ai-comparison"><h5>Chessboard in use</h5><div class="ai-comparison-images"><figure><img src="assets/ai-board-original-7069.jpeg" alt="Before · original chessboard photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="assets/ai-board-chess-after.png" alt="After · AI post-production, chessboard in use" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Cutting face · overhead</h5><div class="ai-comparison-images"><figure><img src="assets/ai-board-original-7029.jpeg" alt="Before · original overhead cutting-face photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="assets/ai-board-top-after.png" alt="After · AI post-production, overhead cutting face" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Cutting face · angled</h5><div class="ai-comparison-images"><figure><img src="assets/ai-board-original-7022.jpeg" alt="Before · original angled cutting-face photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="assets/ai-board-angle-after.png" alt="After · AI post-production, angled cutting face" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Metal chessboard · overhead</h5><div class="ai-comparison-images"><figure><img src="assets/ai-board-original-7032.jpeg" alt="Before · original metal chessboard photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="assets/ai-board-metal-after.png" alt="After · AI post-production, overhead metal chessboard" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div></article>
-              <article class="field-note-item ai-study"><h4>UDBS rapid design iterations</h4><p>Enscape views used as inputs for ChatGPT renders to explore design directions quickly.</p><div class="ai-comparison"><h5>Kitchen</h5><div class="ai-comparison-images"><figure><img src="assets/ai-udbs-kitchen-before.png" alt="Before · Enscape kitchen view" loading="lazy"><figcaption>Before · Enscape kitchen view</figcaption></figure><figure><img src="assets/ai-udbs-kitchen-after.png" alt="After · ChatGPT kitchen render" loading="lazy"><figcaption>After · ChatGPT kitchen render</figcaption></figure></div></div><div class="ai-comparison"><h5>House exterior</h5><div class="ai-comparison-images"><figure><img src="assets/ai-udbs-house-before.png" alt="Before · Enscape exterior view" loading="lazy"><figcaption>Before · Enscape exterior view</figcaption></figure><figure><img src="assets/ai-udbs-house-after.png" alt="After · ChatGPT exterior render" loading="lazy"><figcaption>After · ChatGPT exterior render</figcaption></figure></div></div><div class="ai-comparison"><h5>Bathroom</h5><div class="ai-comparison-images"><figure><img src="assets/ai-udbs-bathroom-before.png" alt="Before · Enscape bathroom, brighter study" loading="lazy"><figcaption>Before · Enscape bathroom, brighter study</figcaption></figure><figure><img src="assets/ai-udbs-bathroom-after.png" alt="After · ChatGPT bathroom render" loading="lazy"><figcaption>After · ChatGPT bathroom render</figcaption></figure></div></div></article>
+              <article class="field-note-item ai-study"><h4>Cutting board postproduction</h4><p>Original photographs of the handmade cutting board alongside their AI post-processed versions.</p><div class="ai-comparison"><h5>Chessboard in use</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-board-original-7069.jpeg" alt="Before · original chessboard photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-board-chess-after.png" alt="After · AI post-production, chessboard in use" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Cutting face · overhead</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-board-original-7029.jpeg" alt="Before · original overhead cutting-face photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-board-top-after.png" alt="After · AI post-production, overhead cutting face" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Cutting face · angled</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-board-original-7022.jpeg" alt="Before · original angled cutting-face photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-board-angle-after.png" alt="After · AI post-production, angled cutting face" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div><div class="ai-comparison"><h5>Metal chessboard · overhead</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-board-original-7032.jpeg" alt="Before · original metal chessboard photograph" loading="lazy"><figcaption>Original photograph</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-board-metal-after.png" alt="After · AI post-production, overhead metal chessboard" loading="lazy"><figcaption>AI postproduction</figcaption></figure></div></div></article>
+              <article class="field-note-item ai-study"><h4>UDBS rapid design iterations</h4><p>Enscape views used as inputs for ChatGPT renders to explore design directions quickly.</p><div class="ai-comparison"><h5>Kitchen</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-kitchen-before.png" alt="Before · Enscape kitchen view" loading="lazy"><figcaption>Before · Enscape kitchen view</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-kitchen-after.png" alt="After · ChatGPT kitchen render" loading="lazy"><figcaption>After · ChatGPT kitchen render</figcaption></figure></div></div><div class="ai-comparison"><h5>House exterior</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-house-before.png" alt="Before · Enscape exterior view" loading="lazy"><figcaption>Before · Enscape exterior view</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-house-after.png" alt="After · ChatGPT exterior render" loading="lazy"><figcaption>After · ChatGPT exterior render</figcaption></figure></div></div><div class="ai-comparison"><h5>Bathroom</h5><div class="ai-comparison-images"><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-bathroom-before.png" alt="Before · Enscape bathroom, brighter study" loading="lazy"><figcaption>Before · Enscape bathroom, brighter study</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/ai-udbs-bathroom-after.png" alt="After · ChatGPT bathroom render" loading="lazy"><figcaption>After · ChatGPT bathroom render</figcaption></figure></div></div></article>
             </div>
           </article>
           <article class="field-note-card field-note-category">
@@ -232,10 +271,10 @@
           <article class="field-note-card field-note-category">
 <div class="field-note-category-heading"><h3>Talks + events</h3><p>Lectures, conversations, and visits that bring new ideas back to the studio.</p></div>
             <div class="field-note-items">
-              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Hay Festival · Dallas City Hall</h4><p>I attended a Hay Festival conversation with Mark Lamster, Stephanie Drenka, and Veletta Lill at the historic Texas Theatre in Oak Cliff. The discussion focused on saving Dallas City Hall, historic preservation, and the relationship between architecture, government, and the people it serves.</p><p>As an architecture student, I was interested in how preserving City Hall means more than saving a building. Its location and organization support communication between departments and provide a central place for citizens to engage with their government. The conversation highlighted the social and civic value of the buildings we already have.</p><p>It was my first visit to the Texas Theatre. Exploring its gathering spaces showed how a historic building can continue to bring people together through events and informal conversations. I also picked up a signed copy of Mark Lamster’s <em>Welcome to Paradox City</em>.</p><div class="ai-comparison-images event-gallery"><figure><img src="assets/hay-festival-panel.png" alt="Mark Lamster, Stephanie Drenka, and Veletta Lill in conversation at the Hay Festival" loading="lazy"><figcaption>Mark Lamster, Stephanie Drenka, and Veletta Lill in conversation at the Hay Festival</figcaption></figure><figure><img src="assets/hay-texas-theatre.png" alt="The Texas Theatre sign in Oak Cliff" loading="lazy"><figcaption>The Texas Theatre sign in Oak Cliff</figcaption></figure><figure><img src="assets/hay-paradox-city-book.png" alt="Welcome to Paradox City by Mark Lamster" loading="lazy"><figcaption>Welcome to Paradox City by Mark Lamster</figcaption></figure><figure><img src="assets/hay-paradox-city-signed.png" alt="Signed copy of Welcome to Paradox City" loading="lazy"><figcaption>Signed copy of Welcome to Paradox City</figcaption></figure></div></article>
-              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Modus PK19 + PK20</h4><section class="modus-visit"><h5>PK19 · First year</h5><p>At Modus Studio’s PK19 event, I connected with people shaping our region through music advocacy, downtown Fayetteville revitalization, the Ozark Natural Science Center, and cycling.</p><p>The conversations showed how community led design begins with listening. Architecture is connected to the lives and stories a place holds, and the evening offered perspectives I could bring back into my studio work.</p><div class="ai-comparison-images event-gallery"><figure><img src="assets/modus-pk19-studio.png" alt="Modus Studio + Shop at sunset" loading="lazy"><figcaption>Modus Studio + Shop at sunset</figcaption></figure><figure><img src="assets/modus-pk19-talk.png" alt="Presentations and conversation at PK19" loading="lazy"><figcaption>Presentations and conversation at PK19</figcaption></figure></div></section><section class="modus-visit"><h5>PK20 · Following year</h5><p>I returned to Modus Studio’s fabrication shop for PK20, an evening connecting the creative community through a wide range of ideas.</p><p>Highlights included Tim Ernst’s waterfall photography and humor, Jason Quall’s inventive creations such as a robotic giraffe on a tricycle, Willa Thomason and Alex Brown’s insights on sustainability in landscape and urban forestry, and Emma Gastineau’s perspective on caves.</p><p>The event was a reminder of how much there is to learn beyond the studio. Dogs were welcome, too.</p><div class="ai-comparison-images event-gallery"><figure><img src="assets/modus-pk20-talk.png" alt="The audience gathered in Modus Studio’s fabrication shop for PK20" loading="lazy"><figcaption>The audience gathered in Modus Studio’s fabrication shop for PK20</figcaption></figure></div></section></article>
+              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Hay Festival · Dallas City Hall</h4><p>I attended a Hay Festival conversation with Mark Lamster, Stephanie Drenka, and Veletta Lill at the historic Texas Theatre in Oak Cliff. The discussion focused on saving Dallas City Hall, historic preservation, and the relationship between architecture, government, and the people it serves.</p><p>As an architecture student, I was interested in how preserving City Hall means more than saving a building. Its location and organization support communication between departments and provide a central place for citizens to engage with their government. The conversation highlighted the social and civic value of the buildings we already have.</p><p>It was my first visit to the Texas Theatre. Exploring its gathering spaces showed how a historic building can continue to bring people together through events and informal conversations. I also picked up a signed copy of Mark Lamster’s <em>Welcome to Paradox City</em>.</p><div class="ai-comparison-images event-gallery"><figure><img src="https://pennsmithdesigns.com/assets/hay-festival-panel.png" alt="Mark Lamster, Stephanie Drenka, and Veletta Lill in conversation at the Hay Festival" loading="lazy"><figcaption>Mark Lamster, Stephanie Drenka, and Veletta Lill in conversation at the Hay Festival</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/hay-texas-theatre.png" alt="The Texas Theatre sign in Oak Cliff" loading="lazy"><figcaption>The Texas Theatre sign in Oak Cliff</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/hay-paradox-city-book.png" alt="Welcome to Paradox City by Mark Lamster" loading="lazy"><figcaption>Welcome to Paradox City by Mark Lamster</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/hay-paradox-city-signed.png" alt="Signed copy of Welcome to Paradox City" loading="lazy"><figcaption>Signed copy of Welcome to Paradox City</figcaption></figure></div></article>
+              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Modus PK19 + PK20</h4><section class="modus-visit"><h5>PK19 · First year</h5><p>At Modus Studio’s PK19 event, I connected with people shaping our region through music advocacy, downtown Fayetteville revitalization, the Ozark Natural Science Center, and cycling.</p><p>The conversations showed how community led design begins with listening. Architecture is connected to the lives and stories a place holds, and the evening offered perspectives I could bring back into my studio work.</p><div class="ai-comparison-images event-gallery"><figure><img src="https://pennsmithdesigns.com/assets/modus-pk19-studio.png" alt="Modus Studio + Shop at sunset" loading="lazy"><figcaption>Modus Studio + Shop at sunset</figcaption></figure><figure><img src="https://pennsmithdesigns.com/assets/modus-pk19-talk.png" alt="Presentations and conversation at PK19" loading="lazy"><figcaption>Presentations and conversation at PK19</figcaption></figure></div></section><section class="modus-visit"><h5>PK20 · Following year</h5><p>I returned to Modus Studio’s fabrication shop for PK20, an evening connecting the creative community through a wide range of ideas.</p><p>Highlights included Tim Ernst’s waterfall photography and humor, Jason Quall’s inventive creations such as a robotic giraffe on a tricycle, Willa Thomason and Alex Brown’s insights on sustainability in landscape and urban forestry, and Emma Gastineau’s perspective on caves.</p><p>The event was a reminder of how much there is to learn beyond the studio. Dogs were welcome, too.</p><div class="ai-comparison-images event-gallery"><figure><img src="https://pennsmithdesigns.com/assets/modus-pk20-talk.png" alt="The audience gathered in Modus Studio’s fabrication shop for PK20" loading="lazy"><figcaption>The audience gathered in Modus Studio’s fabrication shop for PK20</figcaption></figure></div></section></article>
               
-              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Fay Jones lectures</h4><p>The Fay Jones lecture series brings perspectives from outside the studio into my education and gives me new ways to reflect on my own work.</p><div class="ai-study-gallery event-gallery"><figure><img src="assets/fay-jones-spring-2024-lectures-original.jpg" alt="Spring 2024 Lectures and Events schedule at the Fay Jones School of Architecture and Design, University of Arkansas" loading="lazy"><figcaption>Spring 2024 Lectures + Events schedule · Fay Jones School of Architecture and Design</figcaption></figure></div></article>
+              <article class="field-note-item ai-study event-study" data-category="Talks + events"><h4>Fay Jones lectures</h4><p>The Fay Jones lecture series brings perspectives from outside the studio into my education and gives me new ways to reflect on my own work.</p><div class="ai-study-gallery event-gallery"><figure><img src="https://pennsmithdesigns.com/assets/fay-jones-spring-2024-lectures-original.jpg" alt="Spring 2024 Lectures and Events schedule at the Fay Jones School of Architecture and Design, University of Arkansas" loading="lazy"><figcaption>Spring 2024 Lectures + Events schedule · Fay Jones School of Architecture and Design</figcaption></figure></div></article>
             </div>
           </article>
         </div>
@@ -245,7 +284,6 @@
 
 
     <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
-      <p class="eyebrow">Get in touch</p>
       <h2 id="contact-title">Get in touch.</h2>
       <div class="contact-links">
         <a href="mailto:penns@uark.edu"><span class="contact-label">Email</span><span class="contact-value">penns@uark.edu </span></a>
@@ -255,7 +293,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="wordmark" href="#top" aria-label="Penn Smith Designs, home"><img src="assets/psd-file-badge.svg?v=05f80592b8" width="48" height="46" alt="" aria-hidden="true"><span class="wordmark-copy"><span>Penn Smith Designs</span><span class="wordmark-tagline">Architecture · Making · Place</span></span></a><span>Copyright <span id="year">2026</span> Penn Smith</span><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer"><a class="wordmark" href="#top" aria-label="Penn Smith Designs, home"><img src="brand/psd-file-badge.svg?v=05f80592b8" width="48" height="46" alt="" aria-hidden="true"><span class="wordmark-copy"><span>Penn Smith Designs</span><span class="wordmark-tagline">Architecture · Making · Place</span></span></a><span>Copyright <span id="year">2026</span> Penn Smith</span><a href="#top">Back to top ↑</a></footer>
 
   <dialog class="project-dialog" aria-labelledby="dialog-title">
     <form method="dialog"><button class="dialog-close" aria-label="Close project details">Close <span aria-hidden="true">×</span></button></form>
@@ -264,7 +302,7 @@
   <dialog class="image-lightbox" aria-label="Enlarged portfolio image">
     <form method="dialog"><button class="lightbox-close" aria-label="Close enlarged image">Close <span aria-hidden="true">×</span></button></form>
     <figure><button class="lightbox-arrow lightbox-prev" type="button" aria-label="Previous enlarged image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button><img class="lightbox-image" alt=""><video class="lightbox-video" controls playsinline loop muted preload="metadata" hidden></video><button class="lightbox-arrow lightbox-next" type="button" aria-label="Next enlarged image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button><figcaption class="lightbox-caption" aria-live="polite"></figcaption></figure>
-  </dialog>  <script src="script.js?v=20261118-organization"></script>
+  </dialog>  <script src="navigation.js?v=4"></script><script src="script.js?v=portfolio-v38"></script>
 </body>
 </html>
 

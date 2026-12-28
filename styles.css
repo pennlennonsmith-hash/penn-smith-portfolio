@@ -306,17 +306,17 @@ img { cursor: zoom-in; }
   .field-notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field-note-category:last-child { grid-column: 1 / -1; }
   .field-note-category:last-child .field-note-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  
+
 }
 @media (max-width: 620px) {
-  
-  
-  
-  
-  
-  
-  
-  
+
+
+
+
+
+
+
+
   .image-lightbox { width: calc(100% - 20px); max-height: 92vh; }
   .image-lightbox .lightbox-image { max-height: calc(92vh - 80px); }
   .image-lightbox figure { padding: 38px 48px 18px; }
@@ -629,7 +629,7 @@ img { cursor: zoom-in; }
 }
 
 /* Preserve the complete portrait of the visitor looking up at Timeless. */
-.dialog-content .dialog-slide-image[src="assets/timeless-048.jpg"] {
+.dialog-content .dialog-slide-image[src="https://pennsmithdesigns.com/assets/timeless-048.jpg"] {
   width: 100%; height: 100%; max-width: 100%; max-height: min(56vh, 480px);
   object-fit: contain; object-position: center; transform: none;
 }
@@ -675,7 +675,7 @@ img { cursor: zoom-in; }
 .dialog-content.is-horizontal-project .dialog-carousel { height: auto; overflow: visible; }
 .dialog-content.is-horizontal-project .dialog-slide { display: flex; align-items: center; justify-content: center; height: auto; padding-bottom: 44px; background: transparent; }
 .dialog-content.is-horizontal-project .dialog-slide-image,
-.dialog-content.is-horizontal-project .dialog-slide-image[src="assets/timeless-048.jpg"] { width: auto; height: auto; min-width: 0; min-height: 0; max-width: 100%; max-height: 68vh; object-fit: contain; object-position: center; background: transparent; transform: none; }
+.dialog-content.is-horizontal-project .dialog-slide-image[src="https://pennsmithdesigns.com/assets/timeless-048.jpg"] { width: auto; height: auto; min-width: 0; min-height: 0; max-width: 100%; max-height: 68vh; object-fit: contain; object-position: center; background: transparent; transform: none; }
 .dialog-content.is-horizontal-project .dialog-slide-count { bottom: 0; right: 0; }
 .dialog-content.is-horizontal-project .dialog-zoom { bottom: 0; left: 0; }
 .dialog-image-caption { margin-top: 12px; }
@@ -1019,8 +1019,8 @@ button, a { -webkit-tap-highlight-color: rgba(61,78,66,.14); }
   .dialog-content.is-shelf-project .project-brief > div + div { margin-top: 0; }
 }
 /* Self-hosted, OFL-licensed fallback with real regular, bold, and italic styles. */
-@font-face { font-family: Jost; src: url("assets/fonts/Jost-Variable.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Jost; src: url("assets/fonts/Jost-Italic-Variable.ttf") format("truetype"); font-style: italic; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Jost; src: url("brand/Jost-Variable.ttf") format("truetype"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Jost; src: url("brand/Jost-Italic-Variable.ttf") format("truetype"); font-style: italic; font-weight: 100 900; font-display: swap; }
 html { scroll-padding-top: calc(var(--header-height, 90px) + 20px); font-synthesis: none; font-kerning: normal; }
 body { font-size: 1.0625rem; line-height: 1.7; }
 .hero-intro, .project-deck, .section-note, .field-notes-heading .section-note,
@@ -1078,3 +1078,209 @@ main { overflow-wrap: anywhere; }
 .case-nav button:hover,.case-nav button[aria-current="location"] { color:var(--green); border-bottom-color:var(--green); }
 .case-nav button:focus-visible { outline:2px solid var(--rust); outline-offset:2px; }
 @media(max-width:620px) { .case-nav { gap:18px; } }
+
+/* Match the existing square covers without clipping any of the objects. */
+.craft-build-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+  list-style-position: inside;
+  margin: 0;
+  padding: 0;
+}
+.craft-build-steps li { border-top: 1px solid var(--line); padding-top: 14px; }
+.craft-build-steps h4 { display: inline; margin: 0; }
+.craft-build-steps p { margin: 8px 0 0; }
+@media(max-width:760px) { .craft-build-steps { grid-template-columns: 1fr; gap: 18px; } }
+.craft-grid .project-card.new-craft-card .project-image img,
+.craft-grid .project-card.new-craft-card:hover .project-image img,
+.craft-grid .project-card.new-craft-card:focus-visible .project-image img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center var(--craft-cover-y, 50%); transform: none;
+}
+.craft-grid .project-card.new-craft-card:not(.project-card-wide) .project-image {
+  width: 100%; height: auto; max-height: none; aspect-ratio: 1 / 1;
+}
+.new-craft-card[data-project="picture-frame"] { --craft-cover-y: 46.7%; }
+.new-craft-card[data-project="action-figures"] { --craft-cover-y: 46%; }
+
+/* Extend the studio backdrop at card edges; never crop the photographed work. */
+#objects-craft .new-craft-card[data-project="picture-frame"] .project-image,
+#objects-craft .new-craft-card[data-project="paired-cutting-boards"] .project-image {
+  position: relative;
+  background: var(--studio-backdrop);
+}
+#objects-craft .new-craft-card[data-project="picture-frame"] {
+  --studio-backdrop: linear-gradient(100deg,#e1d9d5,#d5ceca);
+}
+#objects-craft .new-craft-card[data-project="paired-cutting-boards"] {
+  --studio-backdrop: linear-gradient(110deg,#ded4ce,#c9beb7);
+}
+#objects-craft .new-craft-card[data-project="picture-frame"] .project-image img,
+#objects-craft .new-craft-card[data-project="paired-cutting-boards"] .project-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%,-50%);
+}
+#objects-craft .new-craft-card[data-project="picture-frame"] .project-image img {
+  width: 88%;
+  height: auto;
+  mask-image: linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+#objects-craft .new-craft-card[data-project="paired-cutting-boards"] .project-image img {
+  width: auto;
+  height: 88%;
+  mask-image: linear-gradient(180deg,transparent,#000 9%,#000 91%,transparent);
+}
+
+/* Action figures — a photographic process archive, visually separate from finished work. */
+.action-process { margin-top: 60px; }
+.action-process-intro { max-width: 72ch; margin: 12px 0 44px; line-height: 1.6; }
+.action-process-stage { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 2.5fr); gap:32px; padding:32px 0; border-top:1px solid var(--line); align-items:start; }
+.action-stage-copy .eyebrow { margin:0 0 8px; }
+.action-stage-copy h4 { font-weight:400; font-size:clamp(1.2rem, 1.7vw, 1.65rem); line-height:1.2; margin:0 0 14px; }
+.action-stage-copy > p:not(.eyebrow) { line-height:1.6; margin:0; }
+.action-process-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; align-items:start; }
+.action-process-photo { margin:0; min-width:0; }
+.action-process-photo img { width:100%; height:auto; display:block; aspect-ratio:4/5; object-fit:contain; object-position:center; background:#f4f3f0; cursor:zoom-in; }
+.action-process-photo figcaption, .action-process-video-grid figcaption { font-size:.83rem; color:var(--muted); line-height:1.4; margin:8px 0 0; }
+.action-process-more { margin-top:16px; }
+.action-process-more summary { cursor:pointer; color:var(--ink); border:1px solid var(--line); padding:9px 14px; width:fit-content; min-height:44px; font-size:.9rem; }
+.action-process-more summary:hover, .action-process-more summary:focus-visible { background:#f4f3f0; }
+.action-process-extra { margin-top:18px; }
+.action-process-extra:empty { display:none; }
+.action-process-video-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.action-process-video-grid figure { margin:0; min-width:0; }
+.action-process-video-grid video { display:block; background:#f4f3f0; width:100%; max-height:400px; }
+@media(max-width:760px) {
+  .action-process { margin-top:36px; }
+  .action-process-intro { margin-bottom:24px; }
+  .action-process-stage { grid-template-columns:1fr; gap:20px; padding:24px 0; }
+  .action-process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .action-process-grid:not(.action-process-extra) .action-process-photo:first-child { grid-column:1/-1; }
+  .action-process-grid:not(.action-process-extra) .action-process-photo:first-child img { aspect-ratio:3/2; }
+  .action-process-video-grid { grid-template-columns:1fr; }
+}
+
+.action-process-videos { margin-top:10px; }
+.action-process-video-grid video { aspect-ratio:9/16; max-height:420px; object-fit:contain; }
+.action-process-video-grid video:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+
+/* Curated stages: make one and two-image studies fill the available space. */
+.action-process-grid:has(> .action-process-photo:only-child) { grid-template-columns:minmax(0,1fr); }
+.action-process-grid:has(> .action-process-photo:only-child) .action-process-photo img { aspect-ratio:16/9; }
+.action-process-grid:has(> .action-process-photo:nth-child(2):last-child) { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:760px) {
+  .action-process-grid:has(> .action-process-photo:nth-child(2):last-child) .action-process-photo:first-child { grid-column:auto; }
+  .action-process-grid:has(> .action-process-photo:nth-child(2):last-child) .action-process-photo:first-child img { aspect-ratio:4/5; }
+}
+
+/* Three craft stories: detail-led joinery, paired prototype tests, and a making sequence. */
+.action-process[class*="craft-process-"] .action-process-intro { margin-bottom:28px; max-width:66ch; }
+.action-process[class*="craft-process-"] .action-process-stage { padding-block:36px; }
+.action-process[class*="craft-process-"] .action-process-photo img { background:#f6f5f2; }
+.action-process[class*="craft-process-"] .action-process-photo figcaption { font-size:.86rem; line-height:1.5; }
+.action-process[class*="craft-process-"] .action-stage-copy > p:not(.eyebrow) { max-width:64ch; }
+/* Frame: a generous close-up balanced with two quieter details. */
+.craft-process-joinery .action-process-stage { display:block; }
+.craft-process-joinery .action-stage-copy { margin-bottom:22px; }
+.craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:20px; }
+.craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) .action-process-photo:first-child { grid-row:span 2; align-self:start; }
+.craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) .action-process-photo:first-child img { aspect-ratio:4/3; }
+.craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) .action-process-photo:not(:first-child) img { aspect-ratio:5/3; }
+.craft-process-joinery [data-craft-layout="pair"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/3; }
+/* Figures: direct side-by-side experiments and expandable evidence. */
+.craft-process-prototype .action-process-stage { grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); }
+.craft-process-prototype .action-process-grid:not(.action-process-extra) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.craft-process-prototype .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/3; }
+.craft-process-prototype .action-process-extra { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.craft-process-prototype .action-process-video-grid { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.craft-process-prototype .action-process-video-grid video { max-height:320px; }
+/* Boards: comparison first, then a generous digital study and a photographic sequence. */
+.craft-process-sequence .action-process-stage { display:block; }
+.craft-process-sequence .action-stage-copy { margin-bottom:22px; }
+.craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start; }
+.craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/3; }
+.craft-process-sequence [data-craft-layout="wide"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:16/10; object-fit:contain; max-height:620px; }
+.craft-process-sequence [data-craft-layout="three"] .action-process-grid:not(.action-process-extra) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.craft-process-sequence [data-craft-layout="three"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/3; }
+@media(max-width:760px) {
+  .action-process[class*="craft-process-"] .action-process-stage { padding-block:26px; }
+  .craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .craft-process-joinery [data-craft-layout="detail"] .action-process-grid:not(.action-process-extra) .action-process-photo:first-child { grid-column:1/-1; grid-row:auto; }
+  .craft-process-prototype .action-process-stage { grid-template-columns:1fr; }
+  .craft-process-prototype .action-process-grid:not(.action-process-extra) { gap:10px; }
+  .craft-process-prototype .action-process-extra { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) { grid-template-columns:1fr; gap:14px; }
+  .craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) .action-process-photo:first-child { grid-column:auto; }
+  .craft-process-sequence [data-craft-layout="three"] .action-process-grid:not(.action-process-extra) { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .craft-process-sequence [data-craft-layout="three"] .action-process-grid:not(.action-process-extra) .action-process-photo:first-child { grid-column:auto; }
+  .craft-process-sequence [data-craft-layout="three"] .action-process-photo figcaption { font-size:.74rem; }
+}
+@media(max-width:400px) {
+  .craft-process-sequence [data-craft-layout="three"] .action-process-grid:not(.action-process-extra) { grid-template-columns:1fr; gap:14px; }
+  .craft-process-sequence [data-craft-layout="three"] .action-process-photo figcaption { font-size:.86rem; }
+}
+
+/* Action figures: show the full packaged object both on its square card and in the gallery. */
+#objects-craft .new-craft-card[data-project="action-figures"] .project-image { background:linear-gradient(180deg,#d5d2cd,#c4c0b9); }
+#objects-craft .new-craft-card[data-project="action-figures"] .project-image img,
+#objects-craft .new-craft-card[data-project="action-figures"]:hover .project-image img,
+#objects-craft .new-craft-card[data-project="action-figures"]:focus-visible .project-image img {
+  width:100%; height:100%; object-fit:contain; object-position:center; transform:none;
+}
+.dialog-content.is-action-figures-project .dialog-carousel { height:min(70vh,650px); overflow:visible; }
+.dialog-content.is-action-figures-project .dialog-slide { display:grid; grid-template-rows:minmax(0,1fr) auto; gap:8px; align-items:center; height:100%; overflow:visible; padding:0; }
+.dialog-content.is-action-figures-project .dialog-slide-image { width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain; object-position:center; transform:none; background:transparent; }
+.dialog-content.is-action-figures-project .dialog-slide-count { position:static; justify-self:center; padding:4px 8px; }
+.craft-process-prototype [data-action-stage="0"] .action-process-grid:not(.action-process-extra) img,
+.craft-process-prototype [data-action-stage="2"] .action-process-grid:not(.action-process-extra) img { aspect-ratio:4/5; }
+.craft-process-sequence [data-craft-layout="board-pair"] .action-process-grid:not(.action-process-extra) .action-process-photo:nth-child(2) img { aspect-ratio:1/1; }
+@media(max-width:620px) {
+ .dialog-content.is-action-figures-project .dialog-carousel { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto auto; gap:10px 18px; height:auto; justify-items:center; }
+ .dialog-content.is-action-figures-project .dialog-slide { grid-column:1/-1; grid-row:1; height:auto; grid-template-rows:auto auto; }
+ .dialog-content.is-action-figures-project .dialog-slide-image { height:auto; max-height:none; width:100%; }
+ .dialog-content.is-action-figures-project .dialog-arrow { position:static; grid-row:2; }
+ .dialog-content.is-action-figures-project .dialog-arrow[data-slide-step="-1"] { justify-self:end; grid-column:1; }
+ .dialog-content.is-action-figures-project .dialog-arrow[data-slide-step="1"] { justify-self:start; grid-column:2; }
+}
+
+/* Reframing the Edge: one hero, context, drawings, and a dedicated final gallery. */
+.is-reframing-project .reframing-hero { margin: 28px auto 0; width: 100%; }
+.is-reframing-project .reframing-hero img { display:block; width:100%; max-height:77vh; height:auto; object-fit:contain; cursor:zoom-in; }
+.is-reframing-project .reframing-context .reframing-process-image figcaption,
+.is-reframing-project .reframing-design .reframing-process-image figcaption { color:var(--muted); font-size:12px; }
+.is-reframing-project .reframing-design .reframing-process-images { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.is-reframing-project .reframing-design .drawing-groups { margin-top:36px; display:grid; gap:36px; }
+.is-reframing-project .reframing-design .drawing-images > figure { display:block; }
+.is-reframing-project .reframing-design .drawing-images img { max-height:none; height:auto; width:100%; }
+.is-reframing-project .reframing-final-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:48px; align-items:start; }
+.is-reframing-project .reframing-final-grid > figure { width:100%; margin:0 auto; }
+.is-reframing-project .reframing-final-grid img { width:100%; height:auto; max-height:88vh; object-fit:contain; background:transparent; }
+.is-reframing-project .reframing-final-grid figcaption { font-size:12px; }
+@media(max-width:620px) { .is-reframing-project .reframing-final-grid,.is-reframing-project .reframing-design .reframing-process-images { grid-template-columns:1fr; gap:24px; } .is-reframing-project .reframing-hero img { max-height:none; } }
+
+.is-reframing-project .reframing-final-grid img[src*="perspective-"][src*="-borderless"]{width:min(100%,626px);max-width:100%;margin-inline:auto}
+.is-reframing-project .reframing-final-grid figure:has(img[src*="perspective-"][src*="-borderless"]) figcaption{text-align:center}
+/* Same navigation on standalone case pages, and a compact equivalent in project dialogs. */
+.project-dialog form.has-case-nav { justify-content:space-between; align-items:center; }
+.project-modal-nav { position:relative; margin-right:auto; z-index:3; font-size:1rem; }
+.project-modal-nav .nav-project-menu { top:100%; left:0; width:250px; }
+.project-modal-nav > a { min-height:44px; display:inline-flex; align-items:center; }
+@media(max-width:1000px) {
+  .case-head { flex-wrap:nowrap; }
+  .project-modal-nav { display:flex; position:relative; }
+  .project-modal-nav .nav-project-menu { position:absolute; width:min(260px,calc(100vw - 50px)); padding:8px 14px; border:1px solid var(--line); background:var(--paper); box-shadow:0 12px 32px rgba(37,38,34,.12); }
+}
+.is-reframing-project .reframing-final-grid img:not([src*="perspective-"][src*="-borderless"]) { min-height:0; }
+.is-reframing-project .reframing-final-grid img[src*="perspective-"][src*="-borderless"] { min-height:0; width:min(100%,626px); max-width:100%; }
+
+/* Reserve full cover heights before their lazy-loaded photos decode. */
+.architecture-grid .project-card[data-project="gateway"] .project-image { aspect-ratio:1614 / 740; }
+.build-grid .project-card[data-project="stickbuilt"] .project-image { aspect-ratio:3 / 2; }
+.build-grid .project-card[data-project="sanctuary"] .project-image { aspect-ratio:2 / 1; }
+.architecture-grid .project-card[data-project="gateway"] .project-image img,
+.build-grid .project-card[data-project="stickbuilt"] .project-image img,
+.build-grid .project-card[data-project="sanctuary"] .project-image img { width:100%;height:100%;object-fit:contain; }
