@@ -1525,9 +1525,8 @@ document.querySelectorAll("[data-project]").forEach((button) => {
         <div class="drawing-groups">
           <section class="drawing-group" data-layout="full"><h4>Masterplan</h4><div class="drawing-images">${renderDrawingFigure(project,assets+'master-site-plan.jpg')}</div></section>
           <section class="drawing-group" data-layout="full"><h4>Axonometric</h4><div class="drawing-images">${renderDrawingFigure(project,assets+'labeled-axon.png')}</div></section>
-          <section class="drawing-group" data-layout="full"><h4>Elevations</h4><div class="drawing-images">${renderDrawingFigure(project,assets+'elevations.jpg')}</div></section>
-          <section class="drawing-group" data-layout="full"><h4>Sections</h4><div class="drawing-images">${renderDrawingFigure(project,assets+'building-sections.jpg')}</div></section>
         </div></section>
+        <section class="reframing-process reframing-design reframing-sections"><div class="reframing-process-heading"><p class="eyebrow">Design drawings</p><h3>Sections</h3></div><div class="drawing-groups"><section class="drawing-group" data-layout="full"><div class="drawing-images">${renderDrawingFigure(project,assets+'elevations.jpg')}${renderDrawingFigure(project,assets+'building-sections.jpg')}</div></section></div></section>
         <section class="reframing-process reframing-final-gallery"><div class="reframing-process-heading"><p class="eyebrow">Final design</p><h3>Experiencing the parish complex</h3></div><div class="reframing-final-grid">${finalFigures}</div></section>`;
     } else {
       dialogContent.innerHTML = `
@@ -1583,6 +1582,16 @@ document.querySelectorAll("[data-project]").forEach((button) => {
 });
 
 dialogContent.addEventListener("click", (event) => {
+  const related = event.target.closest("[data-open-related-project]");
+  if (related) {
+    const card = [...document.querySelectorAll(".project-card[data-project]")].find(el => el.dataset.project === related.dataset.openRelatedProject);
+    if (card) {
+      const returnTrigger = lastTrigger;
+      card.click();
+      lastTrigger = returnTrigger || card;
+    }
+    return;
+  }
   const stackArrow = event.target.closest('[data-process-step]');
   if (stackArrow) {
     const stack = stackArrow.closest('.process-stack');
@@ -1683,6 +1692,12 @@ document.querySelectorAll("#field-notes .ai-study").forEach((study) => {
   const heading = document.createElement("span");
   heading.textContent = title;
   button.append(heading);
+  if (study.dataset.category && !study.classList.contains("event-study")) {
+    const role = document.createElement("span");
+    role.className = "ai-topic-category";
+    role.textContent = study.dataset.category;
+    button.append(role);
+  }
   study.classList.remove("ai-study");
   study.classList.add("ai-topic-card");
   study.replaceChildren(button);

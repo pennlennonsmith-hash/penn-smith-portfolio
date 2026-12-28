@@ -1287,3 +1287,30 @@ main { overflow-wrap: anywhere; }
 
 /* The church concept board concludes the sketch group before the masterplan. */
 .is-reframing-project .reframing-design .reframing-process-images > figure:has(img[src*="reframing-edge-concept-diagram-trim.png"]) { grid-column: 1 / -1; }
+
+/* AI role labels retain the existing expandable case-study structure. */
+.ai-topic-open .ai-topic-category { flex: 0 0 auto; max-width: 45%; font-size: 11px; line-height: 1.4; text-align: right; color: var(--muted); }
+@media(max-width:620px) { .ai-topic-open .ai-topic-category { max-width: 40%; } }
+
+/* Action figures graphic-to-fabrication case study */
+.ai-topic-content .action-ai-study .action-three {display:grid; grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;}
+.ai-topic-content .action-ai-study .action-three figure img {height:clamp(190px,28vw,360px);object-fit:contain;background:#fff;}
+.ai-topic-content .action-ai-study .action-figure-row > p, .ai-topic-content .action-ai-study .action-section-intro p {max-width:760px; font-size:1rem;line-height:1.65;margin:16px 0 0;}
+.ai-topic-content .action-ai-study .action-section-intro {margin:40px 0 0;}
+.ai-topic-content .action-ai-study .action-section-intro h5 {font-size:1.25rem;margin-bottom:8px;}
+.ai-topic-content .action-ai-study .action-quote {margin:16px 0 0;padding:12px 16px;border-left:2px solid var(--line);background:#f6f6f4;max-width:760px;}
+.ai-topic-content .action-ai-study .action-quote span {font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.ai-topic-content .action-ai-study .action-quote p {font-size:.9375rem;line-height:1.55;margin:5px 0 0;}
+.ai-topic-content .action-ai-study .action-conclusion {margin-top:28px;}
+@media(max-width:620px){.ai-topic-content .action-ai-study .action-three{gap:8px;} .ai-topic-content .action-ai-study .action-three figure img{height:clamp(110px,34vw,180px);} .ai-topic-content .action-ai-study .action-three figcaption{font-size:.8rem;} }
+
+/* Readable original chair exploration plate with four corresponding short captions. */
+.ai-topic-content .chair-ai-study .chair-ai-plate > figure {max-width:850px;margin:18px auto 0;}
+.ai-topic-content .chair-ai-study .chair-ai-plate > figure img {height:auto;max-height:none;width:100%;object-fit:contain;}
+.ai-topic-content .chair-ai-study .chair-ai-plate > p, .ai-topic-content .chair-ai-study .ai-comparison > p {max-width:760px;font-size:1rem;line-height:1.65;margin:10px 0 16px;}
+.ai-topic-content .chair-ai-caption-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:16px auto 0;max-width:850px;}
+.ai-topic-content .chair-ai-caption-grid p {margin:0;font-size:.9375rem;line-height:1.55;}
+
+.ai-topic-content .action-project-link-row {margin-top:20px;}
+.ai-topic-content .action-project-link {font:inherit;font-size:1rem;line-height:1.4;color:var(--ink);border:0;border-bottom:1px solid var(--ink);background:transparent;padding:0 0 6px;cursor:pointer;text-align:left;}
+.ai-topic-content .action-project-link:focus-visible {outline:2px solid var(--ink);outline-offset:5px;}
