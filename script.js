@@ -1390,7 +1390,8 @@ const heroSlides = [
   { project: "shelf", image: "https://pennsmithdesigns.com/assets/tiered-shelf-hero-wide-web.jpg", alt: "Full view of the tiered shelf against a concrete wall", title: "Tiered Shelf" },
   { project: "board", image: "https://pennsmithdesigns.com/assets/cutting-board-chess-web.jpg", alt: "End-grain cutting board with a metal chessboard inset and chess pieces", title: "Chessboard Cutting Board" },
   { project: "peakscape", image: "https://pennsmithdesigns.com/assets/peakscape-borderless.png", alt: "Stepped Peakscape housing proposal with the San Gabriel Mountains in the background", title: "Peakscape" },
-  { project: "gateway", image: "https://pennsmithdesigns.com/assets/gateway-event-borderless.png", alt: "Gateway Garden during a concert at the neighboring pavilion", title: "Gateway Garden" }
+  { project: "action-figures", image: "craft-assets/action-web/milo-home.webp", alt: "Finished Milo figure in the blue illustrated blister packaging", title: "Action Figures" },
+  { project: "picture-frame", image: "craft-assets/frame-full.webp", alt: "Finished handmade beech frame with a matted dragonfly print", title: "Picture Frame" }
 ];
 
 const heroResponsive = {
@@ -1412,17 +1413,15 @@ const heroResponsive = {
     "sizes": "(max-width: 620px) calc(100vw - 40px), 55vw"
   },
   "board": {
-    "srcset": "https://pennsmithdesigns.com/assets/hero-board-640.webp 640w",
+    "srcset": "https://pennsmithdesigns.com/assets/hero-board-640.webp 640w, https://pennsmithdesigns.com/assets/cutting-board-chess-web.jpg 941w",
     "sizes": "(max-width: 620px) calc(100vw - 40px), 55vw"
   },
   "peakscape": {
     "srcset": "https://pennsmithdesigns.com/assets/peakscape-borderless.png",
     "sizes": "(max-width: 620px) calc(100vw - 40px), 55vw"
   },
-  "gateway": {
-    "srcset": "https://pennsmithdesigns.com/assets/gateway-event-borderless.png",
-    "sizes": "(max-width: 620px) calc(100vw - 40px), 55vw"
-  }
+  "action-figures": { srcset: "craft-assets/action-web/milo-home.webp 1000w", sizes: "(max-width: 620px) calc(100vw - 40px), 55vw" },
+  "picture-frame": { srcset: "craft-assets/frame-full-card.webp 600w, craft-assets/frame-full.webp 1080w", sizes: "(max-width: 620px) calc(100vw - 40px), 55vw" }
 };
 heroSlides.forEach(slide => {
   slide.responsive = heroResponsive[slide.project];
@@ -1534,6 +1533,7 @@ document.querySelectorAll("[data-project]").forEach((button) => {
         <p class="dialog-eyebrow">${project.number}</p>
         <h2 id="dialog-title">${project.title}</h2>
         <p class="dialog-subtitle">${project.subtitle}</p>
+        ${projectId === "action-figures" ? '<button class="project-ai-link" type="button" data-open-action-ai>View AI production process</button>' : ''}
       </div>
       <div class="dialog-carousel" aria-label="${project.title} images">
         <button class="dialog-arrow" type="button" data-slide-step="-1" aria-label="Previous project image"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
@@ -1582,6 +1582,18 @@ document.querySelectorAll("[data-project]").forEach((button) => {
 });
 
 dialogContent.addEventListener("click", (event) => {
+  const aiLink = event.target.closest("[data-open-action-ai]");
+  if (aiLink) {
+    const aiStudy = document.querySelector("#field-notes .action-ai-study .ai-topic-open");
+    if (aiStudy) {
+      const returnTrigger = lastTrigger;
+      aiStudy.click();
+      lastTrigger = returnTrigger || aiStudy;
+      dialog.querySelector(".dialog-close").focus({preventScroll:true});
+      dialog.scrollTop = 0;
+    }
+    return;
+  }
   const related = event.target.closest("[data-open-related-project]");
   if (related) {
     const card = [...document.querySelectorAll(".project-card[data-project]")].find(el => el.dataset.project === related.dataset.openRelatedProject);

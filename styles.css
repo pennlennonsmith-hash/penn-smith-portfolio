@@ -1314,3 +1314,12 @@ main { overflow-wrap: anywhere; }
 .ai-topic-content .action-project-link-row {margin-top:20px;}
 .ai-topic-content .action-project-link {font:inherit;font-size:1rem;line-height:1.4;color:var(--ink);border:0;border-bottom:1px solid var(--ink);background:transparent;padding:0 0 6px;cursor:pointer;text-align:left;}
 .ai-topic-content .action-project-link:focus-visible {outline:2px solid var(--ink);outline-offset:5px;}
+
+/* Show each finished craft object in full, with consistent slideshow framing. */
+.hero-image img[data-project="board"] { object-fit: contain; object-position: center; object-view-box: inset(31% 0 20% 0); background: #77716b; transform: none; }
+.hero-image img[data-project="action-figures"] { object-fit: contain; object-position: center; background: #d4d1cb; transform: none; }
+.hero-image img[data-project="picture-frame"] { object-fit: contain; object-position: center; background: #e1dad3; transform: none; }
+@media(max-width:620px){ .hero-image:has(img[data-project="board"]:not([hidden])) { aspect-ratio: 121 / 100; } }
+.dialog-heading .project-ai-link { display:inline-block; margin: 12px 0 0; padding: 7px 0; color:var(--ink); font:inherit; font-size:1rem; line-height:1.4; background:none; border:0; border-bottom:1px solid var(--ink); cursor:pointer; text-align:left; }
+.dialog-heading .project-ai-link:hover { color:var(--rust); border-color:var(--rust); }
+.dialog-heading .project-ai-link:focus-visible { outline:2px solid var(--ink); outline-offset:5px; }
